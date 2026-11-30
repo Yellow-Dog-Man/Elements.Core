@@ -165,7 +165,7 @@
     <PackageReference Include="LinqFaster" Version="1.0.0" />
     <PackageReference Include="LinqFaster.SIMD" Version="1.0.3" />
     <PackageReference Include="LinqFaster.SIMD.Parallel" Version="1.0.2" />
-    <PackageReference Include="LZMA-SDK" Version="22.1.1" />
+    <PackageReference Include="Lzma.Net" Version="5.8.4.5" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="Newtonsoft.Json.Bson" Version="1.0.3" />
     <PackageReference Include="Otp.NET" Version="1.4.1" />
