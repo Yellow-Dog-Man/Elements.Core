@@ -6,9 +6,9 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Bson;
 using Newtonsoft.Json.Linq;
 using System.IO;
-using SevenZip;
 using System.IO.Compression;
 using LZ4;
+using LzmaNet;
 
 namespace Elements.Core
 {
@@ -209,16 +209,11 @@ namespace Elements.Core
 
         public static DataTreeDictionary FromRaw7zBSON(Stream stream)
         {
-            using (var memstream = new MemoryStream())
+            using(var lzmaStream = new LzmaAloneDecompressStream(stream, leaveOpen: true))
+            using (var bson = new BsonDataReader(lzmaStream))
             {
-                LZMAHelper.Decompress(stream, memstream);
-                memstream.Seek(0, SeekOrigin.Begin);
-
-                using (var bson = new BsonDataReader(memstream))
-                {
-                    bson.CloseInput = false;
-                    return (DataTreeDictionary)Read(bson);
-                }
+                bson.CloseInput = false;
+                return (DataTreeDictionary)Read(bson);
             }
         }
 
@@ -285,15 +280,12 @@ namespace Elements.Core
         {
             WriteHeader(stream, Compression.LZMA);
 
-            using (var memstream = new MemoryStream())
-            using (var bson = new BsonDataWriter(memstream))
+            using(var lzmaStream = new LzmaAloneCompressStream(stream, leaveOpen: true))
+            using (var bson = new BsonDataWriter(lzmaStream))
             {
                 bson.CloseOutput = false;
 
                 Write(root, bson);
-
-                memstream.Seek(0, SeekOrigin.Begin);
-                LZMAHelper.Compress(memstream, stream);
             }
         }
 
