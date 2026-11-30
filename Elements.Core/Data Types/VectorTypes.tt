@@ -66,6 +66,19 @@ foreach(var typeinfo in Config.VectorTypes)
 		boolFlagsMask = "0x" + ((int)Math.Pow(2, n) - 1).ToString("X");
     else
         extraInterface = ", INumericVector";
+
+    bool generateOperators = true;
+
+	if(IsSignedInt(basetype) && SignedIndex(basetype) < SignedIndex("int"))
+		generateOperators = false;
+	if(IsUnsignedInt(basetype) && UnsignedIndex(basetype) < UnsignedIndex("uint"))
+		generateOperators = false;
+
+    bool genericAddSub = generateOperators && basetype != "bool";
+
+    if(genericAddSub)
+        extraInterface += ", IAdditionOperators<" + vectortype + ", " + vectortype + ", " + vectortype + ">"
+            + ", ISubtractionOperators<" + vectortype + ", " + vectortype + ", " + vectortype + ">";
  #>
 
 [JsonObject(MemberSerialization = MemberSerialization.OptIn)]
@@ -646,13 +659,6 @@ public readonly struct <#= vectortype #> : IVector<<#= basetype #>>, IEquatable<
 
 	<#
 
-	bool generateOperators = true;
-
-	if(IsSignedInt(basetype) && SignedIndex(basetype) < SignedIndex("int"))
-		generateOperators = false;
-	if(IsUnsignedInt(basetype) && UnsignedIndex(basetype) < UnsignedIndex("uint"))
-		generateOperators = false;
-
 	if(generateOperators)
 	{
         if(basetype == "bool")
@@ -793,6 +799,16 @@ public readonly struct <#= vectortype #> : IVector<<#= basetype #>>, IEquatable<
 
 
 	} #>
+<#
+	if(genericAddSub)
+	{
+#>
+
+	static <#=vectortype#> IAdditionOperators<<#=vectortype#>, <#=vectortype#>, <#=vectortype#>>.operator +(<#=vectortype#> a, <#=vectortype#> b) => a + b;
+	static <#=vectortype#> ISubtractionOperators<<#=vectortype#>, <#=vectortype#>, <#=vectortype#>>.operator -(<#=vectortype#> a, <#=vectortype#> b) => a - b;
+<#
+	}
+#>
 
 	public override bool Equals(object other)
 	{
