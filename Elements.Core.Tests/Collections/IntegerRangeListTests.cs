@@ -39,5 +39,17 @@
                 }
             }
         }
+
+        [TestMethod]
+        public void TestAddCollision()
+        {
+            // Build a simple list
+            var list = new IntegerRangeList<string>();
+
+            Assert.IsTrue(list.TryAdd("First", 0, 10), "First addition should succeed");
+            Assert.IsTrue(list.TryAdd("Second", 20, 5), "Second addition should succeed");
+            Assert.IsFalse(list.TryAdd("Third", 5, 15), "Third addition should fail");
+            Assert.IsTrue(list.TryAdd("Fourth", 10, 5), "Fourth addition should succeed");
+        }
     }
 }
