@@ -92,7 +92,8 @@ namespace Elements.Core.Tests
             Assert.AreEqual(MathX.LerpUnclamped(new float3(1, 2, 3), new float3(3, 2, 1), 1.5f), Coder<float3>.LerpUnclamped(new float3(1, 2, 3), new float3(3, 2, 1), 1.5f));
             Assert.AreEqual(MathX.LerpUnclamped(new float4(1, 2, 3, 4), new float4(4, 3, 2, 1), 1.5f), Coder<float4>.LerpUnclamped(new float4(1, 2, 3, 4), new float4(4, 3, 2, 1), 1.5f));
             Assert.AreEqual(MathX.SlerpUnclamped(RotationA, RotationB, 1.5f), Coder<floatQ>.LerpUnclamped(RotationA, RotationB, 1.5f));
-            Assert.AreEqual(MathX.LerpUnclamped(new colorX(0, 0, 0), new colorX(1, 1, 1), 1.5f), Coder<colorX>.LerpUnclamped(new colorX(0, 0, 0), new colorX(1, 1, 1), 1.5f));        }
+            Assert.AreEqual(MathX.LerpUnclamped(new colorX(0, 0, 0), new colorX(1, 1, 1), 1.5f), Coder<colorX>.LerpUnclamped(new colorX(0, 0, 0), new colorX(1, 1, 1), 1.5f));
+        }
 
         [TestMethod]
         public void TestMinMaxClamp()
