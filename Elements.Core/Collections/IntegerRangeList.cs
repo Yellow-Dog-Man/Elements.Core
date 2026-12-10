@@ -46,7 +46,7 @@ namespace Elements.Core
             return false;
         }
 
-        bool TryGetRangeItemAt(int position, out RangeItem rangeItem)
+        public bool TryGetRangeItemAt(int position, out RangeItem rangeItem)
         {
             if (!_tree.TryWeakPredecessor(new RangeItem(default, position, 1), out rangeItem))
                 return false;
