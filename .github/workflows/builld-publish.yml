@@ -5,6 +5,10 @@ on:
     types:
       - published
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   build-publish:
     name: 'Build and push NuGet'
@@ -29,7 +33,13 @@ jobs:
           dotnet-project-path: '${{ matrix.project }}'
           dotnet-build-type: 'pack'
 
+      - name: 'Get NuGet token'
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        id: login
+        with:
+          user: ${{ secrets.NUGET_PUBLISH_USER }}
+
       - name: 'Build and push NuGet'
         uses: Yellow-Dog-Man/composite-actions-templates/.github/actions/dotnet-build-push-nuget@606ac289d701be7b7d90e5ff8647dedf57d6d755 # main
         with:
-           dotnet-nuget-auth-token: ${{ secrets.NUGET_TOKEN }}
+           dotnet-nuget-auth-token: ${{ steps.login.outputs.NUGET_API_KEY }}
