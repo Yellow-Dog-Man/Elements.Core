@@ -6,11 +6,11 @@ using System.Text;
 
 namespace Elements.Core
 {
-    public class IntegerRangeList<T> : IEnumerable<T>
+    public class IntegerRangeList<T> : IEnumerable<IntegerRangeList<T>.RangeItem>
     {
-        readonly struct RangeItem : IComparable<RangeItem>
+        public readonly struct RangeItem : IComparable<RangeItem>
         {
-            public readonly T item;
+            public readonly T Item;
 
             public int StartIndex => _startIndex;
             public int Length => _length;
@@ -21,7 +21,7 @@ namespace Elements.Core
 
             public RangeItem(T item, int start, int length)
             {
-                this.item = item;
+                this.Item = item;
 
                 _startIndex = start;
                 _length = length;
@@ -38,7 +38,7 @@ namespace Elements.Core
         {
             if(TryGetRangeItemAt(position, out var rangeItem))
             {
-                item = rangeItem.item;
+                item = rangeItem.Item;
                 return true;
             }
 
@@ -77,12 +77,9 @@ namespace Elements.Core
             return true;
         }
 
-        public IEnumerator<T> GetEnumerator()
-        {
-            foreach (var item in _tree)
-                yield return item.item;
-        }
+        public void Clear() => _tree.Clear();
 
+        public IEnumerator<RangeItem> GetEnumerator() => _tree.GetEnumerator();
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
     }
 }
