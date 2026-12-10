@@ -6,6 +6,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Runtime.CompilerServices;
+using System.Numerics;
 using Renderite.Shared;
 
 namespace Elements.Core
@@ -19,7 +20,13 @@ public interface IMatrix<T> : IMatrix
 {
 }
 
-	public readonly struct float2x2 : IEquatable<float2x2>, IMatrix<float>
+	public readonly struct float2x2 : IEquatable<float2x2>, IMatrix<float>,
+		IEqualityOperators<float2x2, float2x2, bool>, IUnaryNegationOperators<float2x2, float2x2>,
+		IAdditionOperators<float2x2, float2x2, float2x2>, ISubtractionOperators<float2x2, float2x2, float2x2>,
+		IMultiplyOperators<float2x2, float2x2, float2x2>,
+		IAdditionOperators<float2x2, float, float2x2>, ISubtractionOperators<float2x2, float, float2x2>,
+		IMultiplyOperators<float2x2, float, float2x2>, IDivisionOperators<float2x2, float, float2x2>,
+		IMultiplyOperators<float2x2, float2, float2>
 	{
 		public const int ROWS = 2;
 		public const int COLUMNS = 2;
@@ -576,6 +583,20 @@ public interface IMatrix<T> : IMatrix
 		}
 
 		
+		static bool IEqualityOperators<float2x2, float2x2, bool>.operator ==(float2x2 a, float2x2 b) => a == b;
+		static bool IEqualityOperators<float2x2, float2x2, bool>.operator !=(float2x2 a, float2x2 b) => a != b;
+		static float2x2 IUnaryNegationOperators<float2x2, float2x2>.operator -(float2x2 a) => -a;
+		static float2x2 IAdditionOperators<float2x2, float2x2, float2x2>.operator +(float2x2 a, float2x2 b) => a + b;
+		static float2x2 ISubtractionOperators<float2x2, float2x2, float2x2>.operator -(float2x2 a, float2x2 b) => a - b;
+		static float2x2 IMultiplyOperators<float2x2, float2x2, float2x2>.operator *(float2x2 a, float2x2 b) => a * b;
+
+		static float2x2 IAdditionOperators<float2x2, float, float2x2>.operator +(float2x2 m, float n) => m + n;
+		static float2x2 ISubtractionOperators<float2x2, float, float2x2>.operator -(float2x2 m, float n) => m - n;
+		static float2x2 IMultiplyOperators<float2x2, float, float2x2>.operator *(float2x2 m, float n) => m * n;
+		static float2x2 IDivisionOperators<float2x2, float, float2x2>.operator /(float2x2 m, float n) => m / n;
+
+		static float2 IMultiplyOperators<float2x2, float2, float2>.operator *(float2x2 m, float2 v) => m * v;
+
         
 		
 		#endregion
@@ -714,7 +735,13 @@ public interface IMatrix<T> : IMatrix
 		}
 	}
 
-		public readonly struct double2x2 : IEquatable<double2x2>, IMatrix<double>
+		public readonly struct double2x2 : IEquatable<double2x2>, IMatrix<double>,
+		IEqualityOperators<double2x2, double2x2, bool>, IUnaryNegationOperators<double2x2, double2x2>,
+		IAdditionOperators<double2x2, double2x2, double2x2>, ISubtractionOperators<double2x2, double2x2, double2x2>,
+		IMultiplyOperators<double2x2, double2x2, double2x2>,
+		IAdditionOperators<double2x2, double, double2x2>, ISubtractionOperators<double2x2, double, double2x2>,
+		IMultiplyOperators<double2x2, double, double2x2>, IDivisionOperators<double2x2, double, double2x2>,
+		IMultiplyOperators<double2x2, double2, double2>
 	{
 		public const int ROWS = 2;
 		public const int COLUMNS = 2;
@@ -1271,6 +1298,20 @@ public interface IMatrix<T> : IMatrix
 		}
 
 		
+		static bool IEqualityOperators<double2x2, double2x2, bool>.operator ==(double2x2 a, double2x2 b) => a == b;
+		static bool IEqualityOperators<double2x2, double2x2, bool>.operator !=(double2x2 a, double2x2 b) => a != b;
+		static double2x2 IUnaryNegationOperators<double2x2, double2x2>.operator -(double2x2 a) => -a;
+		static double2x2 IAdditionOperators<double2x2, double2x2, double2x2>.operator +(double2x2 a, double2x2 b) => a + b;
+		static double2x2 ISubtractionOperators<double2x2, double2x2, double2x2>.operator -(double2x2 a, double2x2 b) => a - b;
+		static double2x2 IMultiplyOperators<double2x2, double2x2, double2x2>.operator *(double2x2 a, double2x2 b) => a * b;
+
+		static double2x2 IAdditionOperators<double2x2, double, double2x2>.operator +(double2x2 m, double n) => m + n;
+		static double2x2 ISubtractionOperators<double2x2, double, double2x2>.operator -(double2x2 m, double n) => m - n;
+		static double2x2 IMultiplyOperators<double2x2, double, double2x2>.operator *(double2x2 m, double n) => m * n;
+		static double2x2 IDivisionOperators<double2x2, double, double2x2>.operator /(double2x2 m, double n) => m / n;
+
+		static double2 IMultiplyOperators<double2x2, double2, double2>.operator *(double2x2 m, double2 v) => m * v;
+
         
 		
 		#endregion
@@ -1427,7 +1468,14 @@ public interface IMatrix<T> : IMatrix
 		}
 	}
 
-		public readonly struct float3x3 : IEquatable<float3x3>, IMatrix<float>
+		public readonly struct float3x3 : IEquatable<float3x3>, IMatrix<float>,
+		IEqualityOperators<float3x3, float3x3, bool>, IUnaryNegationOperators<float3x3, float3x3>,
+		IAdditionOperators<float3x3, float3x3, float3x3>, ISubtractionOperators<float3x3, float3x3, float3x3>,
+		IMultiplyOperators<float3x3, float3x3, float3x3>,
+		IAdditionOperators<float3x3, float, float3x3>, ISubtractionOperators<float3x3, float, float3x3>,
+		IMultiplyOperators<float3x3, float, float3x3>, IDivisionOperators<float3x3, float, float3x3>,
+		IMultiplyOperators<float3x3, float2, float2>,
+		IMultiplyOperators<float3x3, float3, float3>
 	{
 		public const int ROWS = 3;
 		public const int COLUMNS = 3;
@@ -2236,6 +2284,21 @@ public interface IMatrix<T> : IMatrix
 			}
 
 			
+		static bool IEqualityOperators<float3x3, float3x3, bool>.operator ==(float3x3 a, float3x3 b) => a == b;
+		static bool IEqualityOperators<float3x3, float3x3, bool>.operator !=(float3x3 a, float3x3 b) => a != b;
+		static float3x3 IUnaryNegationOperators<float3x3, float3x3>.operator -(float3x3 a) => -a;
+		static float3x3 IAdditionOperators<float3x3, float3x3, float3x3>.operator +(float3x3 a, float3x3 b) => a + b;
+		static float3x3 ISubtractionOperators<float3x3, float3x3, float3x3>.operator -(float3x3 a, float3x3 b) => a - b;
+		static float3x3 IMultiplyOperators<float3x3, float3x3, float3x3>.operator *(float3x3 a, float3x3 b) => a * b;
+
+		static float3x3 IAdditionOperators<float3x3, float, float3x3>.operator +(float3x3 m, float n) => m + n;
+		static float3x3 ISubtractionOperators<float3x3, float, float3x3>.operator -(float3x3 m, float n) => m - n;
+		static float3x3 IMultiplyOperators<float3x3, float, float3x3>.operator *(float3x3 m, float n) => m * n;
+		static float3x3 IDivisionOperators<float3x3, float, float3x3>.operator /(float3x3 m, float n) => m / n;
+
+		static float3 IMultiplyOperators<float3x3, float3, float3>.operator *(float3x3 m, float3 v) => m * v;
+		static float2 IMultiplyOperators<float3x3, float2, float2>.operator *(float3x3 m, float2 v) => m * v;
+
                     public readonly float3 TransformVector(in float3 vector)
 			{
 				return new float3(m00*vector.x + m01*vector.y + m02*vector.z,
@@ -2423,7 +2486,14 @@ public interface IMatrix<T> : IMatrix
 		}
 	}
 
-		public readonly struct double3x3 : IEquatable<double3x3>, IMatrix<double>
+		public readonly struct double3x3 : IEquatable<double3x3>, IMatrix<double>,
+		IEqualityOperators<double3x3, double3x3, bool>, IUnaryNegationOperators<double3x3, double3x3>,
+		IAdditionOperators<double3x3, double3x3, double3x3>, ISubtractionOperators<double3x3, double3x3, double3x3>,
+		IMultiplyOperators<double3x3, double3x3, double3x3>,
+		IAdditionOperators<double3x3, double, double3x3>, ISubtractionOperators<double3x3, double, double3x3>,
+		IMultiplyOperators<double3x3, double, double3x3>, IDivisionOperators<double3x3, double, double3x3>,
+		IMultiplyOperators<double3x3, double2, double2>,
+		IMultiplyOperators<double3x3, double3, double3>
 	{
 		public const int ROWS = 3;
 		public const int COLUMNS = 3;
@@ -3232,6 +3302,21 @@ public interface IMatrix<T> : IMatrix
 			}
 
 			
+		static bool IEqualityOperators<double3x3, double3x3, bool>.operator ==(double3x3 a, double3x3 b) => a == b;
+		static bool IEqualityOperators<double3x3, double3x3, bool>.operator !=(double3x3 a, double3x3 b) => a != b;
+		static double3x3 IUnaryNegationOperators<double3x3, double3x3>.operator -(double3x3 a) => -a;
+		static double3x3 IAdditionOperators<double3x3, double3x3, double3x3>.operator +(double3x3 a, double3x3 b) => a + b;
+		static double3x3 ISubtractionOperators<double3x3, double3x3, double3x3>.operator -(double3x3 a, double3x3 b) => a - b;
+		static double3x3 IMultiplyOperators<double3x3, double3x3, double3x3>.operator *(double3x3 a, double3x3 b) => a * b;
+
+		static double3x3 IAdditionOperators<double3x3, double, double3x3>.operator +(double3x3 m, double n) => m + n;
+		static double3x3 ISubtractionOperators<double3x3, double, double3x3>.operator -(double3x3 m, double n) => m - n;
+		static double3x3 IMultiplyOperators<double3x3, double, double3x3>.operator *(double3x3 m, double n) => m * n;
+		static double3x3 IDivisionOperators<double3x3, double, double3x3>.operator /(double3x3 m, double n) => m / n;
+
+		static double3 IMultiplyOperators<double3x3, double3, double3>.operator *(double3x3 m, double3 v) => m * v;
+		static double2 IMultiplyOperators<double3x3, double2, double2>.operator *(double3x3 m, double2 v) => m * v;
+
                     public readonly double3 TransformVector(in double3 vector)
 			{
 				return new double3(m00*vector.x + m01*vector.y + m02*vector.z,
@@ -3437,7 +3522,14 @@ public interface IMatrix<T> : IMatrix
 		}
 	}
 
-		public readonly struct float4x4 : IEquatable<float4x4>, IMatrix<float>
+		public readonly struct float4x4 : IEquatable<float4x4>, IMatrix<float>,
+		IEqualityOperators<float4x4, float4x4, bool>, IUnaryNegationOperators<float4x4, float4x4>,
+		IAdditionOperators<float4x4, float4x4, float4x4>, ISubtractionOperators<float4x4, float4x4, float4x4>,
+		IMultiplyOperators<float4x4, float4x4, float4x4>,
+		IAdditionOperators<float4x4, float, float4x4>, ISubtractionOperators<float4x4, float, float4x4>,
+		IMultiplyOperators<float4x4, float, float4x4>, IDivisionOperators<float4x4, float, float4x4>,
+		IMultiplyOperators<float4x4, float3, float3>,
+		IMultiplyOperators<float4x4, float4, float4>
 	{
 		public const int ROWS = 4;
 		public const int COLUMNS = 4;
@@ -4655,6 +4747,21 @@ public interface IMatrix<T> : IMatrix
 			}
 
 			
+		static bool IEqualityOperators<float4x4, float4x4, bool>.operator ==(float4x4 a, float4x4 b) => a == b;
+		static bool IEqualityOperators<float4x4, float4x4, bool>.operator !=(float4x4 a, float4x4 b) => a != b;
+		static float4x4 IUnaryNegationOperators<float4x4, float4x4>.operator -(float4x4 a) => -a;
+		static float4x4 IAdditionOperators<float4x4, float4x4, float4x4>.operator +(float4x4 a, float4x4 b) => a + b;
+		static float4x4 ISubtractionOperators<float4x4, float4x4, float4x4>.operator -(float4x4 a, float4x4 b) => a - b;
+		static float4x4 IMultiplyOperators<float4x4, float4x4, float4x4>.operator *(float4x4 a, float4x4 b) => a * b;
+
+		static float4x4 IAdditionOperators<float4x4, float, float4x4>.operator +(float4x4 m, float n) => m + n;
+		static float4x4 ISubtractionOperators<float4x4, float, float4x4>.operator -(float4x4 m, float n) => m - n;
+		static float4x4 IMultiplyOperators<float4x4, float, float4x4>.operator *(float4x4 m, float n) => m * n;
+		static float4x4 IDivisionOperators<float4x4, float, float4x4>.operator /(float4x4 m, float n) => m / n;
+
+		static float4 IMultiplyOperators<float4x4, float4, float4>.operator *(float4x4 m, float4 v) => m * v;
+		static float3 IMultiplyOperators<float4x4, float3, float3>.operator *(float4x4 m, float3 v) => m * v;
+
                     public readonly float3 TransformVector(in float3 vector)
 			{
 				return new float3(m00*vector.x + m01*vector.y + m02*vector.z,
@@ -4971,7 +5078,14 @@ public interface IMatrix<T> : IMatrix
 		}
 	}
 
-		public readonly struct double4x4 : IEquatable<double4x4>, IMatrix<double>
+		public readonly struct double4x4 : IEquatable<double4x4>, IMatrix<double>,
+		IEqualityOperators<double4x4, double4x4, bool>, IUnaryNegationOperators<double4x4, double4x4>,
+		IAdditionOperators<double4x4, double4x4, double4x4>, ISubtractionOperators<double4x4, double4x4, double4x4>,
+		IMultiplyOperators<double4x4, double4x4, double4x4>,
+		IAdditionOperators<double4x4, double, double4x4>, ISubtractionOperators<double4x4, double, double4x4>,
+		IMultiplyOperators<double4x4, double, double4x4>, IDivisionOperators<double4x4, double, double4x4>,
+		IMultiplyOperators<double4x4, double3, double3>,
+		IMultiplyOperators<double4x4, double4, double4>
 	{
 		public const int ROWS = 4;
 		public const int COLUMNS = 4;
@@ -6167,6 +6281,21 @@ public interface IMatrix<T> : IMatrix
 			}
 
 			
+		static bool IEqualityOperators<double4x4, double4x4, bool>.operator ==(double4x4 a, double4x4 b) => a == b;
+		static bool IEqualityOperators<double4x4, double4x4, bool>.operator !=(double4x4 a, double4x4 b) => a != b;
+		static double4x4 IUnaryNegationOperators<double4x4, double4x4>.operator -(double4x4 a) => -a;
+		static double4x4 IAdditionOperators<double4x4, double4x4, double4x4>.operator +(double4x4 a, double4x4 b) => a + b;
+		static double4x4 ISubtractionOperators<double4x4, double4x4, double4x4>.operator -(double4x4 a, double4x4 b) => a - b;
+		static double4x4 IMultiplyOperators<double4x4, double4x4, double4x4>.operator *(double4x4 a, double4x4 b) => a * b;
+
+		static double4x4 IAdditionOperators<double4x4, double, double4x4>.operator +(double4x4 m, double n) => m + n;
+		static double4x4 ISubtractionOperators<double4x4, double, double4x4>.operator -(double4x4 m, double n) => m - n;
+		static double4x4 IMultiplyOperators<double4x4, double, double4x4>.operator *(double4x4 m, double n) => m * n;
+		static double4x4 IDivisionOperators<double4x4, double, double4x4>.operator /(double4x4 m, double n) => m / n;
+
+		static double4 IMultiplyOperators<double4x4, double4, double4>.operator *(double4x4 m, double4 v) => m * v;
+		static double3 IMultiplyOperators<double4x4, double3, double3>.operator *(double4x4 m, double3 v) => m * v;
+
                     public readonly double3 TransformVector(in double3 vector)
 			{
 				return new double3(m00*vector.x + m01*vector.y + m02*vector.z,
