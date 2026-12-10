@@ -57,7 +57,11 @@ namespace Elements.Core.Tests
         public void TestScale()
         {
             Assert.AreEqual(1.5f * 3f, Coder<float>.Scale(1.5f, 3f));
+            Assert.AreEqual(1.5 * 3f, Coder<double>.Scale(1.5, 3f));
+            Assert.AreEqual((int)(12 * 0.4f), Coder<int>.Scale(12, 0.4f));
+            Assert.AreEqual(new float2(1, 2) * 0.5f, Coder<float2>.Scale(new float2(1, 2), 0.5f));
             Assert.AreEqual(new float3(1, 2, 3) * 0.5f, Coder<float3>.Scale(new float3(1, 2, 3), 0.5f));
+            Assert.AreEqual(new float4(1, 2, 3, 4) * 0.5f, Coder<float4>.Scale(new float4(1, 2, 3, 4), 0.5f));
             Assert.AreEqual(new double3(1, 2, 3) * 0.5f, Coder<double3>.Scale(new double3(1, 2, 3), 0.5f));
             Assert.AreEqual(RotationA * 0.5f, Coder<floatQ>.Scale(RotationA, 0.5f));
             Assert.AreEqual(new colorX(0.1f, 0.2f, 0.3f) * 2f, Coder<colorX>.Scale(new colorX(0.1f, 0.2f, 0.3f), 2f));
@@ -68,12 +72,27 @@ namespace Elements.Core.Tests
         public void TestLerp()
         {
             Assert.AreEqual(MathX.Lerp(1f, 3f, 0.25f), Coder<float>.Lerp(1f, 3f, 0.25f));
+            Assert.AreEqual(MathX.Lerp(1.0, 3.0, 0.25f), Coder<double>.Lerp(1.0, 3.0, 0.25f));
+            Assert.AreEqual(MathX.Lerp(new float2(1, 2), new float2(3, 2), 0.25f), Coder<float2>.Lerp(new float2(1, 2), new float2(3, 2), 0.25f));
             Assert.AreEqual(MathX.Lerp(new float3(1, 2, 3), new float3(3, 2, 1), 0.25f), Coder<float3>.Lerp(new float3(1, 2, 3), new float3(3, 2, 1), 0.25f));
+            Assert.AreEqual(MathX.Lerp(new float4(1, 2, 3, 4), new float4(4, 3, 2, 1), 0.25f), Coder<float4>.Lerp(new float4(1, 2, 3, 4), new float4(4, 3, 2, 1), 0.25f));
             Assert.AreEqual(MathX.Slerp(RotationA, RotationB, 0.25f), Coder<floatQ>.Lerp(RotationA, RotationB, 0.25f));
             Assert.AreEqual(MathX.Lerp(new colorX(0, 0, 0), new colorX(1, 1, 1), 0.25f), Coder<colorX>.Lerp(new colorX(0, 0, 0), new colorX(1, 1, 1), 0.25f));
+            Assert.AreEqual(3f, Coder<float>.Lerp(1f, 3f, 1.5f));
             Assert.IsFalse(Coder<bool>.Lerp(false, true, 0.25f));
             Assert.IsTrue(Coder<bool>.Lerp(false, true, 0.75f));
         }
+
+        [TestMethod]
+        public void TestLerpUnclamped()
+        {
+            Assert.AreEqual(MathX.LerpUnclamped(1f, 3f, 1.5f), Coder<float>.LerpUnclamped(1f, 3f, 1.5f));
+            Assert.AreEqual(MathX.LerpUnclamped(1.0, 3.0, 1.5f), Coder<double>.LerpUnclamped(1.0, 3.0, 1.5f));
+            Assert.AreEqual(MathX.LerpUnclamped(new float2(1, 2), new float2(3, 2), 1.5f), Coder<float2>.LerpUnclamped(new float2(1, 2), new float2(3, 2), 1.5f));
+            Assert.AreEqual(MathX.LerpUnclamped(new float3(1, 2, 3), new float3(3, 2, 1), 1.5f), Coder<float3>.LerpUnclamped(new float3(1, 2, 3), new float3(3, 2, 1), 1.5f));
+            Assert.AreEqual(MathX.LerpUnclamped(new float4(1, 2, 3, 4), new float4(4, 3, 2, 1), 1.5f), Coder<float4>.LerpUnclamped(new float4(1, 2, 3, 4), new float4(4, 3, 2, 1), 1.5f));
+            Assert.AreEqual(MathX.SlerpUnclamped(RotationA, RotationB, 1.5f), Coder<floatQ>.LerpUnclamped(RotationA, RotationB, 1.5f));
+            Assert.AreEqual(MathX.LerpUnclamped(new colorX(0, 0, 0), new colorX(1, 1, 1), 1.5f), Coder<colorX>.LerpUnclamped(new colorX(0, 0, 0), new colorX(1, 1, 1), 1.5f));        }
 
         [TestMethod]
         public void TestMinMaxClamp()
