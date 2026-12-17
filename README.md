@@ -89,3 +89,6 @@ Resonite and its content is highly dependent on this library. Some changes could
 As such, we reserve right to reject any changes for any reason - however you are welcome to create a fork for your own project.
 
 We strongly recommend following the steps above to avoid the risk of rejection. If you're unsure, create an issue describing proposed changes first and wait for us to give you a green light.
+
+### Generative AI contribution policy
+Any contributions to this and other `Yellow-Dog-Man` public repositories must follow our code contribution policy. Please read the policy here before contributing: https://policies.resonite.com/CodeContributorAI_Policy
