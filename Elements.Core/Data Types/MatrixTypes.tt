@@ -15,6 +15,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Runtime.CompilerServices;
+using System.Numerics;
 using Renderite.Shared;
 
 namespace Elements.Core
@@ -50,7 +51,14 @@ foreach(var typeinfo in Config.MatrixTypes)
 			elements.Add("m"+_r+_c);
 
 	#>
-	public readonly struct <#=matrixtype#> : IEquatable<<#=matrixtype#>>, IMatrix<<#=basetype#>>
+	public readonly struct <#=matrixtype#> : IEquatable<<#=matrixtype#>>, IMatrix<<#=basetype#>>,
+		IEqualityOperators<<#=matrixtype#>, <#=matrixtype#>, bool>, IUnaryNegationOperators<<#=matrixtype#>, <#=matrixtype#>>,
+		IAdditionOperators<<#=matrixtype#>, <#=matrixtype#>, <#=matrixtype#>>, ISubtractionOperators<<#=matrixtype#>, <#=matrixtype#>, <#=matrixtype#>>,
+<#if(r == c) {#>		IMultiplyOperators<<#=matrixtype#>, <#=matrixtype#>, <#=matrixtype#>>,
+<#}#>		IAdditionOperators<<#=matrixtype#>, <#=basetype#>, <#=matrixtype#>>, ISubtractionOperators<<#=matrixtype#>, <#=basetype#>, <#=matrixtype#>>,
+		IMultiplyOperators<<#=matrixtype#>, <#=basetype#>, <#=matrixtype#>>, IDivisionOperators<<#=matrixtype#>, <#=basetype#>, <#=matrixtype#>>,
+<#if(r > 2) {#>		IMultiplyOperators<<#=matrixtype#>, <#=basetype + (r-1)#>, <#=basetype + (r-1)#>>,
+<#}#>		IMultiplyOperators<<#=matrixtype#>, <#=basetype + r#>, <#=basetype + r#>>
 	{
 		public const int ROWS = <#=r#>;
 		public const int COLUMNS = <#=c#>;
@@ -1299,6 +1307,23 @@ foreach(var typeinfo in Config.MatrixTypes)
 			<#
 		}
 		#>
+
+		static bool IEqualityOperators<<#=matrixtype#>, <#=matrixtype#>, bool>.operator ==(<#=matrixtype#> a, <#=matrixtype#> b) => a == b;
+		static bool IEqualityOperators<<#=matrixtype#>, <#=matrixtype#>, bool>.operator !=(<#=matrixtype#> a, <#=matrixtype#> b) => a != b;
+		static <#=matrixtype#> IUnaryNegationOperators<<#=matrixtype#>, <#=matrixtype#>>.operator -(<#=matrixtype#> a) => -a;
+		static <#=matrixtype#> IAdditionOperators<<#=matrixtype#>, <#=matrixtype#>, <#=matrixtype#>>.operator +(<#=matrixtype#> a, <#=matrixtype#> b) => a + b;
+		static <#=matrixtype#> ISubtractionOperators<<#=matrixtype#>, <#=matrixtype#>, <#=matrixtype#>>.operator -(<#=matrixtype#> a, <#=matrixtype#> b) => a - b;
+<#if(r == c) {#>		static <#=matrixtype#> IMultiplyOperators<<#=matrixtype#>, <#=matrixtype#>, <#=matrixtype#>>.operator *(<#=matrixtype#> a, <#=matrixtype#> b) => a * b;
+<#}#>
+
+		static <#=matrixtype#> IAdditionOperators<<#=matrixtype#>, <#=basetype#>, <#=matrixtype#>>.operator +(<#=matrixtype#> m, <#=basetype#> n) => m + n;
+		static <#=matrixtype#> ISubtractionOperators<<#=matrixtype#>, <#=basetype#>, <#=matrixtype#>>.operator -(<#=matrixtype#> m, <#=basetype#> n) => m - n;
+		static <#=matrixtype#> IMultiplyOperators<<#=matrixtype#>, <#=basetype#>, <#=matrixtype#>>.operator *(<#=matrixtype#> m, <#=basetype#> n) => m * n;
+		static <#=matrixtype#> IDivisionOperators<<#=matrixtype#>, <#=basetype#>, <#=matrixtype#>>.operator /(<#=matrixtype#> m, <#=basetype#> n) => m / n;
+
+		static <#=basetype + r#> IMultiplyOperators<<#=matrixtype#>, <#=basetype + r#>, <#=basetype + r#>>.operator *(<#=matrixtype#> m, <#=basetype + r#> v) => m * v;
+<#if(r > 2) {#>		static <#=basetype + (r-1)#> IMultiplyOperators<<#=matrixtype#>, <#=basetype + (r-1)#>, <#=basetype + (r-1)#>>.operator *(<#=matrixtype#> m, <#=basetype + (r-1)#> v) => m * v;
+<#}#>
 
         <#if(r >= 3 && c >= 3)
         {
