@@ -44,7 +44,9 @@ foreach(var type in Config.QuaternionTypes)
 	#>
 
     [JsonObject(MemberSerialization = MemberSerialization.OptIn)]
-	public readonly struct <#=quattype#> : IEquatable<<#=quattype#>>, IQuaternion<<#=basetype#>>
+	public readonly struct <#=quattype#> : IEquatable<<#=quattype#>>, IQuaternion<<#=basetype#>>, IAdditionOperators<<#=quattype#>, <#=quattype#>, <#=quattype#>>, ISubtractionOperators<<#=quattype#>, <#=quattype#>, <#=quattype#>>,
+		IUnaryNegationOperators<<#=quattype#>, <#=quattype#>>, IMultiplyOperators<<#=quattype#>, <#=quattype#>, <#=quattype#>>, IMultiplyOperators<<#=quattype#>, <#=basetype#>, <#=quattype#>>,
+		IDivisionOperators<<#=quattype#>, <#=basetype#>, <#=quattype#>>, IMultiplyOperators<<#=quattype#>, <#=basetype#>3, <#=basetype#>3>
 	{
         public static readonly Type BASE_TYPE = typeof(<#=basetype#>);
 
@@ -554,6 +556,14 @@ foreach(var type in Config.QuaternionTypes)
 		public static <#=quattype#> Multiply(ref <#=quattype#> q, <#=basetype#> n) => q * n;
 		public static <#=quattype#> Multiply(ref <#=quattype#> a, ref <#=quattype#> b) => a * b;
 		public static <#=basetype#>3 Multiply(ref <#=quattype#> q, ref <#=basetype#>3 v) => q * v;
+
+		static <#=quattype#> IAdditionOperators<<#=quattype#>, <#=quattype#>, <#=quattype#>>.operator +(<#=quattype#> a, <#=quattype#> b) => a + b;
+		static <#=quattype#> ISubtractionOperators<<#=quattype#>, <#=quattype#>, <#=quattype#>>.operator -(<#=quattype#> a, <#=quattype#> b) => a - b;
+		static <#=quattype#> IUnaryNegationOperators<<#=quattype#>, <#=quattype#>>.operator -(<#=quattype#> a) => -a;
+		static <#=quattype#> IMultiplyOperators<<#=quattype#>, <#=quattype#>, <#=quattype#>>.operator *(<#=quattype#> a, <#=quattype#> b) => a * b;
+		static <#=quattype#> IMultiplyOperators<<#=quattype#>, <#=basetype#>, <#=quattype#>>.operator *(<#=quattype#> a, <#=basetype#> s) => a * s;
+		static <#=quattype#> IDivisionOperators<<#=quattype#>, <#=basetype#>, <#=quattype#>>.operator /(<#=quattype#> a, <#=basetype#> s) => a / s;
+		static <#=basetype#>3 IMultiplyOperators<<#=quattype#>, <#=basetype#>3, <#=basetype#>3>.operator *(<#=quattype#> q, <#=basetype#>3 v) => q * v;
 
 		#endregion
 
