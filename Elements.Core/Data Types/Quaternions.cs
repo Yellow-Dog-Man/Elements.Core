@@ -28,7 +28,9 @@ public interface IQuaternion<T> : IQuaternion
 
 
     [JsonObject(MemberSerialization = MemberSerialization.OptIn)]
-	public readonly struct floatQ : IEquatable<floatQ>, IQuaternion<float>
+	public readonly struct floatQ : IEquatable<floatQ>, IQuaternion<float>, IAdditionOperators<floatQ, floatQ, floatQ>, ISubtractionOperators<floatQ, floatQ, floatQ>,
+		IUnaryNegationOperators<floatQ, floatQ>, IMultiplyOperators<floatQ, floatQ, floatQ>, IMultiplyOperators<floatQ, float, floatQ>,
+		IDivisionOperators<floatQ, float, floatQ>, IMultiplyOperators<floatQ, float3, float3>
 	{
         public static readonly Type BASE_TYPE = typeof(float);
 
@@ -535,6 +537,14 @@ public interface IQuaternion<T> : IQuaternion
 		public static floatQ Multiply(ref floatQ q, float n) => q * n;
 		public static floatQ Multiply(ref floatQ a, ref floatQ b) => a * b;
 		public static float3 Multiply(ref floatQ q, ref float3 v) => q * v;
+
+		static floatQ IAdditionOperators<floatQ, floatQ, floatQ>.operator +(floatQ a, floatQ b) => a + b;
+		static floatQ ISubtractionOperators<floatQ, floatQ, floatQ>.operator -(floatQ a, floatQ b) => a - b;
+		static floatQ IUnaryNegationOperators<floatQ, floatQ>.operator -(floatQ a) => -a;
+		static floatQ IMultiplyOperators<floatQ, floatQ, floatQ>.operator *(floatQ a, floatQ b) => a * b;
+		static floatQ IMultiplyOperators<floatQ, float, floatQ>.operator *(floatQ a, float s) => a * s;
+		static floatQ IDivisionOperators<floatQ, float, floatQ>.operator /(floatQ a, float s) => a / s;
+		static float3 IMultiplyOperators<floatQ, float3, float3>.operator *(floatQ q, float3 v) => q * v;
 
 		#endregion
 
@@ -2550,7 +2560,9 @@ public readonly float4 w___ { get { return new float4(w,0,0,0); } }
 
 	
     [JsonObject(MemberSerialization = MemberSerialization.OptIn)]
-	public readonly struct doubleQ : IEquatable<doubleQ>, IQuaternion<double>
+	public readonly struct doubleQ : IEquatable<doubleQ>, IQuaternion<double>, IAdditionOperators<doubleQ, doubleQ, doubleQ>, ISubtractionOperators<doubleQ, doubleQ, doubleQ>,
+		IUnaryNegationOperators<doubleQ, doubleQ>, IMultiplyOperators<doubleQ, doubleQ, doubleQ>, IMultiplyOperators<doubleQ, double, doubleQ>,
+		IDivisionOperators<doubleQ, double, doubleQ>, IMultiplyOperators<doubleQ, double3, double3>
 	{
         public static readonly Type BASE_TYPE = typeof(double);
 
@@ -3051,6 +3063,14 @@ public readonly float4 w___ { get { return new float4(w,0,0,0); } }
 		public static doubleQ Multiply(ref doubleQ q, double n) => q * n;
 		public static doubleQ Multiply(ref doubleQ a, ref doubleQ b) => a * b;
 		public static double3 Multiply(ref doubleQ q, ref double3 v) => q * v;
+
+		static doubleQ IAdditionOperators<doubleQ, doubleQ, doubleQ>.operator +(doubleQ a, doubleQ b) => a + b;
+		static doubleQ ISubtractionOperators<doubleQ, doubleQ, doubleQ>.operator -(doubleQ a, doubleQ b) => a - b;
+		static doubleQ IUnaryNegationOperators<doubleQ, doubleQ>.operator -(doubleQ a) => -a;
+		static doubleQ IMultiplyOperators<doubleQ, doubleQ, doubleQ>.operator *(doubleQ a, doubleQ b) => a * b;
+		static doubleQ IMultiplyOperators<doubleQ, double, doubleQ>.operator *(doubleQ a, double s) => a * s;
+		static doubleQ IDivisionOperators<doubleQ, double, doubleQ>.operator /(doubleQ a, double s) => a / s;
+		static double3 IMultiplyOperators<doubleQ, double3, double3>.operator *(doubleQ q, double3 v) => q * v;
 
 		#endregion
 
